@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ten Commandments</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5dc;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #8b4513;
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .commandments-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .commandment-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .commandment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        .commandment-text {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .summary-container {
+            background-color: #e6e6fa;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .summary-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .summary-text {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #ff4500;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Ten Commandments</h1>
+    
+    <ul class="commandments-list">
+        <li class="commandment-item" data-summary="I am the Lord your God, you shall have no other gods before Me. This establishes monotheism and prohibits idolatry. It emphasizes God's sovereignty over all creation and demands exclusive worship and loyalty to Him alone.">
+            <div class="commandment-text">1. You shall have no other gods before Me.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not make for yourself an idol or any likeness of what is in heaven above or on the earth beneath or in the waters below. This prohibition extends to avoiding graven images and representations that could lead to worshiping created things instead of the Creator. It protects against materialism and false worship practices.">
+            <div class="commandment-text">2. You shall not make for yourself an idol.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not take the name of the Lord your God in vain. This commandment forbids using God's name disrespectfully, carelessly, or for trivial purposes. It calls for reverence and proper regard for God's holy character and authority.">
+            <div class="commandment-text">3. You shall not misuse the name of the Lord your God.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="Remember the Sabbath day by keeping it holy. This establishes a pattern of rest and worship, recognizing God as the Creator who rested on the seventh day. It provides a weekly rhythm of work and rest, emphasizing spiritual renewal and community worship.">
+            <div class="commandment-text">4. Remember the Sabbath day and keep it holy.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="Honor your father and mother. This foundational commandment promotes family stability and respect for authority figures. It recognizes parents' role in nurturing and teaching children, establishing a basis for social order and intergenerational respect.">
+            <div class="commandment-text">5. Honor your father and mother.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not murder. This prohibition protects human life as sacred, reflecting God's value for every individual made in His image. It establishes the sanctity of life and condemns intentional harm or killing without justification.">
+            <div class="commandment-text">6. You shall not murder.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not commit adultery. This commandment protects the sanctity of marriage and family relationships. It upholds faithfulness and commitment within marital bonds, promoting trust and emotional security in relationships.">
+            <div class="commandment-text">7. You shall not commit adultery.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not steal. This prohibition safeguards property rights and personal belongings. It promotes honesty, fairness, and respect for others' possessions, forming the basis of a just society where people can live securely.">
+            <div class="commandment-text">8. You shall not steal.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not give false testimony against your neighbor. This commandment requires truthfulness in legal and interpersonal matters. It protects individuals from unjust accusations and maintains the integrity of the judicial system and community relationships.">
+            <div class="commandment-text">9. You shall not bear false witness.</div>
+        </li>
+        
+        <li class="commandment-item" data-summary="You shall not covet anything that belongs to your neighbor. This final commandment addresses the heart attitude behind sinful actions. It prohibits envy and desire for what others possess, promoting contentment and gratitude for one's own blessings.">
+            <div class="commandment-text">10. You shall not covet.</div>
+        </li>
+    </ul>
+    
+    <div id="summary-display"></div>
+    
+    <footer>Click on any commandment to learn more and hear its explanation</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const commandmentItems = document.querySelectorAll('.commandment-item');
+            const summaryDisplay = document.getElementById('summary-display');
+            
+            // Initialize speech synthesis
+            const synth = window.speechSynthesis;
+            
+            commandmentItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const summaryText = this.getAttribute('data-summary');
+                    
+                    // Display summary
+                    summaryDisplay.innerHTML = `
+                        <div class="summary-container">
+                            <div class="summary-title">Explanation:</div>
+                            <div class="summary-text">${summaryText}</div>
+                            <span class="voice-indicator"></span>
+                        </div>
+                    `;
+                    
+                    // Read summary aloud
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(summaryText);
+                        
+                        // Configure voice settings
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1;
+                        utterance.volume = 1;
+                        
+                        // Find an appropriate English voice
+                        const voices = synth.getVoices();
+                        const englishVoice = voices.find(voice => 
+                            voice.lang.includes('en') && !voice.name.includes('Google')
+                        ) || voices[0];
+                        
+                        utterance.voice = englishVoice;
+                        
+                        // Cancel previous speech and speak
+                        synth.cancel();
+                        synth.speak(utterance);
+                    } else {
+                        alert('Sorry, your browser does not support text-to-speech functionality.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
